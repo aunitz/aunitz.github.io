@@ -131,7 +131,7 @@ tags:          [inteligencia artificial, memorandos]
 
 <p>Uno de los productos de 1MillionBot son los asistentes conversacionales basados en inteligencia artificial. Interesante el planteamiento combinado de <strong>IA predictiva</strong> "clásica" para las respuestas deterministas y de <strong>IA generativa</strong> (LLMs avanzados) para conversaciones naturales con comprensión profunda.</p>
 
-<p>Tranquilizadora, para los que estamos desarrollando productos basados en IA, la experiencia de que <strong>todos los productos de IA tienen un porcentaje de errores</strong> y que <strong>los guardarraíles también fallan</strong> en algunas ocasiones.</p>
+<p>Tranquilizadora, para los que estamos desarrollando productos basados en IA, la experiencia de que <strong>todos los productos de IA <a href="{% post_url 2026-12-30-gov-uk-chat-asi-ha-creado-reino-unido-su-asistente-de-ia-para-ciudadania %}">tienen un porcentaje de errores</a></strong> y que <strong>los guardarraíles también fallan</strong> en algunas ocasiones.</p>
 
 <p>Están haciendo pruebas con modelos creados en el marco del <a href="https://alia.gob.es/" target="_blank" rel="noopener noreferrer">proyecto ALIA</a>. Una iniciativa pública del gobierno español para fomentar el impulso del castellano y lenguas cooficiales —catalán y valenciano, euskera y gallego— en el desarrollo y despliegue de la IA en el mundo.</p>
 

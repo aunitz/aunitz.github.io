@@ -141,9 +141,16 @@ la-ia-dejara-casi-de-inventarse-informacion:
 # Si montas un chatbot en tu web, el primer problema práctico es que se
 # invente respuestas.
 buenas-practicas-usabilidad-chatbot-ia-sitio-web:
+  - gov-uk-chat-asi-ha-creado-reino-unido-su-asistente-de-ia-para-ciudadania
   - la-ia-dejara-casi-de-inventarse-informacion
   - como-funciona-la-inteligencia-artificial-generativa
-  - quiero-que-la-ia-me-cite
+
+# Un chatbot real contado de principio a fin: su gemelo son las buenas prácticas
+# para chatbots. Después, las alucinaciones y el método con el que lo probaron.
+gov-uk-chat-asi-ha-creado-reino-unido-su-asistente-de-ia-para-ciudadania:
+  - buenas-practicas-usabilidad-chatbot-ia-sitio-web
+  - la-ia-dejara-casi-de-inventarse-informacion
+  - que-es-un-test-de-usabilidad-con-personas-usuarias
 
 como-sera-futuro-ingenieria-software-en-era-ia:
   - cinco-niveles-adopcion-ia-en-desarrollo-software
@@ -578,9 +585,9 @@ no-utilices-atributo-placeholder:
   - formularios-usables-campos-de-texto
 
 open-llm-basque-day:
+  - gov-uk-chat-asi-ha-creado-reino-unido-su-asistente-de-ia-para-ciudadania
   - escuchando-nobel-economia-hablar-sobre-ia-mucho-ruido-y-poco-crecimiento
   - cinco-niveles-adopcion-ia-en-desarrollo-software
-  - como-sera-futuro-ingenieria-software-en-era-ia
 
 memorando-tailwind-todo-mal:
   - objeciones-al-css-in-js

@@ -11,7 +11,7 @@ tags:          [inteligencia artificial]
 
 <p>Las denominadas “<strong>alucinaciones</strong>” (<em>hallucinations</em>) son <strong>información inventada por la IA</strong>. Son afirmaciones plausibles pero falsas generadas por modelos de lenguaje de gran tamaño (LLM).</p>
 
-<p>Sin embargo, si llevas varios años utilizando modelos de lenguaje frontera, habrás observado que <strong>cada vez se inventan menos cosas</strong>. Al inicio de ChatGPT y otros modelos era muy habitual encontrarse con alucinaciones. Esta realidad está evolucionando muy rápidamente. Los últimos modelos (como GPT-5.5, Gemini 3.5, Claude Sonnet 5, etc.) se inventan mucha menos información que antes y <strong>ya se atreven a responder con un “No lo sé” o un “No dispongo de la información sobre”</strong>.</p>
+<p>Sin embargo, si llevas varios años utilizando modelos de lenguaje frontera, habrás observado que <strong>cada vez se inventan menos cosas</strong>. Al inicio de ChatGPT y otros modelos <a href="{% post_url 2026-12-30-gov-uk-chat-asi-ha-creado-reino-unido-su-asistente-de-ia-para-ciudadania %}">era muy habitual encontrarse con alucinaciones</a>. Esta realidad está evolucionando muy rápidamente. Los últimos modelos (como GPT-5.5, Gemini 3.5, Claude Sonnet 5, etc.) se inventan mucha menos información que antes y <strong>ya se atreven a responder con un “No lo sé” o un “No dispongo de la información sobre”</strong>.</p>
 
 <p><img src="{{ site.baseurl }}/img/la-ia-dejara-casi-de-inventarse-informacion-robot-pensando.webp" loading="lazy" alt="Robot con un signo de interrogación sobre la cabeza, representando la incertidumbre de una IA al responder" width="750" height="422"></p>
 
