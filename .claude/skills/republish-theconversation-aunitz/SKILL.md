@@ -49,7 +49,6 @@ Pide al usuario que pegue el código HTML que The Conversation facilita en su pe
 Espera a que el usuario lo pegue. El HTML típico contiene:
 
 - Un `<h1>` con el título.
-- Un `<h2>` o párrafo destacado con el subtítulo (kicker).
 - Un párrafo con la firma del autor (con enlaces a su perfil y su institución en `theconversation.com`).
 - El cuerpo del artículo con `<p>`, `<h2>`, `<figure>`, etc.
 - Imágenes alojadas en `https://images.theconversation.com/files/...`.
@@ -63,7 +62,7 @@ Si el HTML pegado no contiene la URL de The Conversation o el píxel contador, a
 Analiza el HTML proporcionado y extrae los siguientes datos. Estos datos son los que necesitarás para construir el byline propio del Paso 7 (no se reutiliza el byline original del HTML):
 
 1. **Título:** texto del `<h1>` (si no hay `<h1>`, el primer encabezado destacado).
-2. **Subtítulo (kicker):** texto del `<h2>` que sigue inmediatamente al título, o del primer párrafo destacado si no hay `<h2>` previo al cuerpo. Si no hay subtítulo claro, pregunta al usuario.
+2. **Subtítulo:** no se extrae. Los artículos de The Conversation no llevan subtítulo: se propone en el Paso 3 y lo aprueba Aunitz. Si aparece un `<h2>` justo después del título, es un encabezado del artículo y se queda en el cuerpo.
 3. **Nombre del autor.**
 4. **URL de la ficha del autor en The Conversation** (enlace a `https://theconversation.com/profiles/...`).
 5. **Cargo del autor** (texto entre el nombre del autor y el enlace a la institución, p. ej. "Profesora Titular de Ciencias de la Computación e Inteligencia Artificial").
@@ -71,10 +70,14 @@ Analiza el HTML proporcionado y extrae los siguientes datos. Estos datos son los
 7. **URL de la ficha de la institución en The Conversation** (enlace a `https://theconversation.com/institutions/...`).
 8. **URL del artículo original (canonical):** la URL `https://theconversation.com/SLUG-NNNNNN` que aparece en el bloque de atribución final o que puedes deducir a partir del ID del píxel contador.
 9. **ID numérico del contador:** los dígitos del píxel `https://counter.theconversation.com/content/NNNNNN/count.gif`.
-10. **Fecha original de publicación en The Conversation** en formato "DD de MES de YYYY" (p. ej. "14 de diciembre de 2022"). Búscala en el bloque de atribución final ("Este artículo fue publicado originalmente el DD de MES de YYYY").
+10. **Fecha original de publicación en The Conversation** en formato "DD de MES de YYYY" (p. ej. "14 de diciembre de 2022"). Búscala en el bloque de atribución final ("Este artículo fue publicado originalmente el DD de MES de YYYY"). El código de la pestaña "Básico" a menudo no la trae; en ese caso, búscala en la página del artículo original (dato 8) antes de preguntar:
+    ```bash
+    curl -sL --max-time 30 -A "Mozilla/5.0" "URL_CANONICAL" | grep -oE '<time[^>]*itemprop="datePublished"[^>]*>[^<]*'
+    ```
+    Usa la fecha visible que sigue a "Publicado:", no la de actualización.
 11. **Píxel contador completo:** copia tal cual la etiqueta `<img>` del contador, incluyendo todos sus atributos. Se reutiliza intacto en el Paso 7.
 
-**Verificación antes de continuar.** El HTML que The Conversation facilita en su pestaña "Básico" suele contener todos estos datos en el bloque de atribución (byline original) que aparece al inicio y/o al final del artículo, por lo que normalmente no necesitarás pedir nada al usuario. Si tras analizar el HTML te falta cualquiera de los datos 3–10, **pídeselos al usuario antes de continuar** (preferentemente con `AskUserQuestion`). No avances al Paso 3 con campos vacíos: el byline del Paso 7 los necesita todos.
+**Verificación antes de continuar.** El HTML que The Conversation facilita en su pestaña "Básico" suele contener todos estos datos en el bloque de atribución (byline original) que aparece al inicio y/o al final del artículo, por lo que normalmente no necesitarás pedir nada al usuario. Si tras analizar el HTML, y buscar la fecha en la página original, te falta cualquiera de los datos 3–10, **pídeselos al usuario antes de continuar** (preferentemente con `AskUserQuestion`). No avances al Paso 3 con campos vacíos: el byline del Paso 7 los necesita todos.
 
 Si el HTML está en inglés u otro idioma distinto del español, **detente** y avisa al usuario: esta skill solo se usa con artículos en español de The Conversation, ya que el blog publica únicamente en español.
 
@@ -86,6 +89,15 @@ A partir de los datos extraídos:
 2. **Etiquetas (tags).** Mira los posts existentes en `_posts/` (especialmente los republicados de The Conversation y los del último año) para ver qué tags existen. Propón las más adecuadas al contenido del artículo. Los tags se escriben en minúscula. Confirma con el usuario antes de aplicarlos.
 3. **Fecha de publicación en el blog.** Usa la fecha de hoy en formato `YYYY-MM-DD HH:MM:SS +0200`. **No uses la fecha original** del artículo en The Conversation: esa va en el byline, no en el frontmatter `date`.
 
+### Subtítulo (requiere aprobación)
+
+The Conversation no usa subtítulos, pero el blog sí. **Propón uno** y espera la aprobación de Aunitz:
+
+- Una sola frase, sin punto final, que complete el título sin repetirlo. Mira los `subtitle` de los republicados ya publicados como referencia de tono y longitud.
+- Fiel al artículo: no afirmes nada que el autor no diga, ni con más rotundidad que él.
+
+Preséntalo junto con la nota del apartado siguiente, para que Aunitz pueda responder a todo de una vez.
+
 ### Nota «Por qué he republicado este artículo» (requiere aprobación)
 
 Todo post republicado abre con una nota breve, firmada por Aunitz, que explica por qué lo ha traído al blog. Redáctala ahora, antes de descargar imágenes o crear ficheros:
@@ -96,9 +108,9 @@ Todo post republicado abre con una nota breve, firmada por Aunitz, que explica p
    - No atribuyas al artículo nada que no diga, ni a Aunitz experiencias u opiniones que no consten en el blog. Si el artículo tiene años y algo ha envejecido, dilo.
    - Si hay posts relacionados, enlaza uno o dos como `/slug/`, comprobando que existen. En el frontmatter no se procesa Liquid, así que `post_url` no funciona.
 3. **Muéstrale a Aunitz el texto completo** en el chat, no solo un resumen. Dile qué parte del motivo has deducido tú, porque va con su firma, y pregúntale si lo aprueba o qué cambiaría.
-4. **⛔ Detente y espera su respuesta.** No avances al Paso 4 hasta que apruebe el texto de forma expresa. Si pide cambios, muestra la versión corregida y vuelve a esperar. Haber aprobado la descripción o las etiquetas no cuenta como aprobar la nota.
+4. **⛔ Detente y espera su respuesta.** No avances al Paso 4 hasta que apruebe de forma expresa la nota y el subtítulo. Si pide cambios, muestra la versión corregida y vuelve a esperar. Haber aprobado la descripción o las etiquetas no cuenta como aprobar la nota.
 
-El texto aprobado va, sin más cambios, en el campo `republish_reason` del Paso 8. En modo prueba se sigue el mismo proceso, espera incluida.
+Los textos aprobados van, sin más cambios, en los campos `republish_reason` y `subtitle` del Paso 8. En modo prueba se sigue el mismo proceso, espera incluida.
 
 ## Paso 4: Generar el slug y el nombre del fichero
 
@@ -201,7 +213,7 @@ Reglas de transformación al construir el cuerpo:
 
 ### Estructura
 - Envuelve todo el contenido en `<div class="theconversation-article-body">...</div>` (la primera y última líneas del bloque).
-- **Nunca incluyas** el `<h1>` del título ni el `<h2>` del subtítulo dentro del cuerpo: ambos van en el frontmatter (`title` y `subtitle`).
+- **Nunca incluyas** el `<h1>` del título ni el subtítulo aprobado dentro del cuerpo: van en el frontmatter (`title` y `subtitle`).
 - **Elimina del HTML pegado el párrafo de atribución original** (el que viene de The Conversation con la firma del autor) tanto si aparece al principio como al final: lo sustituyes por el byline construido con la plantilla.
 - El byline construido con la plantilla se coloca al principio (seguido de `<hr>`) y al final (precedido de `<hr>`) del bloque, idéntico en ambos sitios.
 - Conserva los `<h2>` y `<h3>` del cuerpo del artículo. **Nunca uses `<h1>`** dentro del cuerpo.
@@ -240,7 +252,7 @@ Crea el fichero `_posts/YYYY-MM-DD-slug.markdown` con este contenido:
 ---
 layout:        post
 title:         "TÍTULO DEL ARTÍCULO"
-subtitle:      "SUBTÍTULO DEL ARTÍCULO"
+subtitle:      "SUBTÍTULO APROBADO EN EL PASO 3"
 description:   "DESCRIPCIÓN SEO GENERADA"
 date:          YYYY-MM-DD HH:MM:SS +0200
 author:        "NOMBRE DEL AUTOR ORIGINAL"
@@ -271,7 +283,7 @@ Notas sobre el frontmatter:
 - **`author_url`** es la URL de la ficha del autor en The Conversation (dato 4 del Paso 2).
 - **`author_affiliation`** es el nombre de la institución del autor (dato 6 del Paso 2).
 - **`source_org`** es siempre `"The Conversation"` para esta skill.
-- **`republish_reason`** es la nota aprobada en el Paso 3, en HTML (un `<p>` por párrafo). El layout la pinta antes del contenido y añade el título y la firma, así que no los incluyas. Va solo en el frontmatter, nunca dentro del cuerpo: la licencia CC BY-ND no permite modificar el artículo. **No crees el fichero si Aunitz no ha aprobado el texto.**
+- **`republish_reason`** es la nota aprobada en el Paso 3, en HTML (un `<p>` por párrafo). El layout la pinta antes del contenido y añade el título y la firma, así que no los incluyas. Va solo en el frontmatter, nunca dentro del cuerpo: la licencia CC BY-ND no permite modificar el artículo. **No crees el fichero si Aunitz no ha aprobado la nota y el subtítulo.**
 - Mantén el alineamiento visual de los valores (espacios para alinear como en los posts existentes).
 - Los valores con comillas dobles internas se escapan correctamente.
 - Los tags van en minúsculas y entre corchetes.
@@ -284,7 +296,7 @@ Muestra un resumen con:
 - Nombre del fichero creado.
 - Título, subtítulo, autor original y URL canónica.
 - Descripción SEO y tags.
-- Confirmación de que la nota «Por qué he republicado este artículo» coincide con el texto aprobado.
+- Confirmación de que el subtítulo y la nota «Por qué he republicado este artículo» coinciden con los textos aprobados.
 - Header-img asignado y si la imagen existe ya o falta crearla.
 - Número de imágenes del cuerpo descargadas (o reutilizadas en modo prueba).
 - Número de enlaces externos con atributos añadidos.
