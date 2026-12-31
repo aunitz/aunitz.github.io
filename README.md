@@ -77,6 +77,11 @@ El script hace dos pasos: `sass` compila `bootstrap-sass/bootstrap.scss` a
 `autoprefixer` añade los prefijos sobre ese mismo fichero. Los navegadores
 objetivo están en la clave `browserslist` de `package.json`.
 
+Dos opciones del script que conviene no quitar: `--no-charset` evita que `sass`
+escriba un BOM al principio del fichero, y `--silence-deprecation` oculta los
+avisos `slash-div` y `mixed-decls`, que vienen del propio código de Bootstrap 3
+y taparían un error real.
+
 **`sass` está fijado en la 1.78.0 a propósito; no subirlo sin comparar el CSS.**
 Desde la 1.79 los colores calculados salen con decimales
 (`rgb(51.4340909091,…)` en vez de `#337ab7`), lo que añade unos 3 KB. Con la
