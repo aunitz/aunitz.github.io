@@ -86,6 +86,20 @@ A partir de los datos extraídos:
 2. **Etiquetas (tags).** Mira los posts existentes en `_posts/` (especialmente los republicados de The Conversation y los del último año) para ver qué tags existen. Propón las más adecuadas al contenido del artículo. Los tags se escriben en minúscula. Confirma con el usuario antes de aplicarlos.
 3. **Fecha de publicación en el blog.** Usa la fecha de hoy en formato `YYYY-MM-DD HH:MM:SS +0200`. **No uses la fecha original** del artículo en The Conversation: esa va en el byline, no en el frontmatter `date`.
 
+### Nota «Por qué he republicado este artículo» (requiere aprobación)
+
+Todo post republicado abre con una nota breve, firmada por Aunitz, que explica por qué lo ha traído al blog. Redáctala ahora, antes de descargar imágenes o crear ficheros:
+
+1. **Busca la conexión con el blog.** Lee el artículo entero y localiza en `_posts/` los posts relacionados. Lee también las notas ya publicadas (`grep -A2 "^republish_reason" _posts/*`) para mantener el tono y no repetir fórmulas.
+2. **Redacta la propuesta:**
+   - Dos párrafos en primera persona, unas 85 palabras en total. El primero conecta el artículo con el trabajo de Aunitz o con posts del blog; el segundo recoge la idea con la que se queda.
+   - No atribuyas al artículo nada que no diga, ni a Aunitz experiencias u opiniones que no consten en el blog. Si el artículo tiene años y algo ha envejecido, dilo.
+   - Si hay posts relacionados, enlaza uno o dos como `/slug/`, comprobando que existen. En el frontmatter no se procesa Liquid, así que `post_url` no funciona.
+3. **Muéstrale a Aunitz el texto completo** en el chat, no solo un resumen. Dile qué parte del motivo has deducido tú, porque va con su firma, y pregúntale si lo aprueba o qué cambiaría.
+4. **⛔ Detente y espera su respuesta.** No avances al Paso 4 hasta que apruebe el texto de forma expresa. Si pide cambios, muestra la versión corregida y vuelve a esperar. Haber aprobado la descripción o las etiquetas no cuenta como aprobar la nota.
+
+El texto aprobado va, sin más cambios, en el campo `republish_reason` del Paso 8. En modo prueba se sigue el mismo proceso, espera incluida.
+
 ## Paso 4: Generar el slug y el nombre del fichero
 
 El slug se deriva del título del artículo siguiendo las mismas reglas que la skill `publish-post-blog-aunitz`:
@@ -240,8 +254,8 @@ author_url:         "https://theconversation.com/profiles/..."
 author_affiliation: "NOMBRE DE LA INSTITUCIÓN DEL AUTOR"
 source_org:         "The Conversation"
 republish_reason: |
-  <p>PRIMER PÁRRAFO</p>
-  <p>SEGUNDO PÁRRAFO</p>
+  <p>PRIMER PÁRRAFO APROBADO EN EL PASO 3</p>
+  <p>SEGUNDO PÁRRAFO APROBADO EN EL PASO 3</p>
 ---
 
 CUERPO HTML GENERADO EN EL PASO 7
@@ -257,11 +271,7 @@ Notas sobre el frontmatter:
 - **`author_url`** es la URL de la ficha del autor en The Conversation (dato 4 del Paso 2).
 - **`author_affiliation`** es el nombre de la institución del autor (dato 6 del Paso 2).
 - **`source_org`** es siempre `"The Conversation"` para esta skill.
-- **`republish_reason`** es la nota «Por qué he republicado este artículo», que el layout pinta antes del contenido, firmada por Aunitz. **Pregunta a Aunitz por qué ha elegido el artículo y no te inventes el motivo**; redacta a partir de su respuesta y pide su visto bueno.
-  - Dos párrafos `<p>` en primera persona, unas 85 palabras en total: primero la conexión con su trabajo o con posts del blog, después la idea con la que se queda.
-  - No atribuyas al artículo nada que no diga. Si tiene años y algo ha envejecido, dilo.
-  - Enlaces internos como `/slug/`: en el frontmatter no se procesa Liquid, así que `post_url` no funciona. Comprueba que el slug existe.
-  - Va solo en el frontmatter, nunca dentro del cuerpo: la licencia CC BY-ND no permite modificar el artículo.
+- **`republish_reason`** es la nota aprobada en el Paso 3, en HTML (un `<p>` por párrafo). El layout la pinta antes del contenido y añade el título y la firma, así que no los incluyas. Va solo en el frontmatter, nunca dentro del cuerpo: la licencia CC BY-ND no permite modificar el artículo. **No crees el fichero si Aunitz no ha aprobado el texto.**
 - Mantén el alineamiento visual de los valores (espacios para alinear como en los posts existentes).
 - Los valores con comillas dobles internas se escapan correctamente.
 - Los tags van en minúsculas y entre corchetes.
@@ -274,6 +284,7 @@ Muestra un resumen con:
 - Nombre del fichero creado.
 - Título, subtítulo, autor original y URL canónica.
 - Descripción SEO y tags.
+- Confirmación de que la nota «Por qué he republicado este artículo» coincide con el texto aprobado.
 - Header-img asignado y si la imagen existe ya o falta crearla.
 - Número de imágenes del cuerpo descargadas (o reutilizadas en modo prueba).
 - Número de enlaces externos con atributos añadidos.
