@@ -239,6 +239,9 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/..."
 author_affiliation: "NOMBRE DE LA INSTITUCIÓN DEL AUTOR"
 source_org:         "The Conversation"
+republish_reason: |
+  <p>PRIMER PÁRRAFO</p>
+  <p>SEGUNDO PÁRRAFO</p>
 ---
 
 CUERPO HTML GENERADO EN EL PASO 7
@@ -254,6 +257,11 @@ Notas sobre el frontmatter:
 - **`author_url`** es la URL de la ficha del autor en The Conversation (dato 4 del Paso 2).
 - **`author_affiliation`** es el nombre de la institución del autor (dato 6 del Paso 2).
 - **`source_org`** es siempre `"The Conversation"` para esta skill.
+- **`republish_reason`** es la nota «Por qué he republicado este artículo», que el layout pinta antes del contenido, firmada por Aunitz. **Pregunta a Aunitz por qué ha elegido el artículo y no te inventes el motivo**; redacta a partir de su respuesta y pide su visto bueno.
+  - Dos párrafos `<p>` en primera persona, unas 85 palabras en total: primero la conexión con su trabajo o con posts del blog, después la idea con la que se queda.
+  - No atribuyas al artículo nada que no diga. Si tiene años y algo ha envejecido, dilo.
+  - Enlaces internos como `/slug/`: en el frontmatter no se procesa Liquid, así que `post_url` no funciona. Comprueba que el slug existe.
+  - Va solo en el frontmatter, nunca dentro del cuerpo: la licencia CC BY-ND no permite modificar el artículo.
 - Mantén el alineamiento visual de los valores (espacios para alinear como en los posts existentes).
 - Los valores con comillas dobles internas se escapan correctamente.
 - Los tags van en minúsculas y entre corchetes.

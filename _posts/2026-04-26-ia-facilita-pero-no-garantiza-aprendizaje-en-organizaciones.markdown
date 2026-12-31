@@ -14,6 +14,9 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/jose-luis-alonso-andreano-1454244"
 author_affiliation: "Mondragon Unibertsitatea"
 source_org:         "The Conversation"
+republish_reason: |
+  <p>He escrito sobre <a href="/cinco-niveles-adopcion-ia-en-desarrollo-software/">cómo la IA está cambiando el desarrollo de software</a>, y este artículo pone nombre a un riesgo que afecta de lleno a mi sector: la ilusión de comprensión. Uno de sus ejemplos es el de quien programa con ayuda de la IA sin entender qué hace el código.</p>
+  <p>También me interesa que no culpe a la herramienta. Para que un equipo aprenda hacen falta tiempo, margen para equivocarse y proyectos reales en los que aplicar lo aprendido, y eso depende de cada organización.</p>
 ---
 
 <div class="theconversation-article-body">

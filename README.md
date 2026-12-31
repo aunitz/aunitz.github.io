@@ -440,7 +440,12 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/..."  # ficha del autor
 author_affiliation: "Institución del autor"
 source_org:         "The Conversation"
+republish_reason: |                     # nota «Por qué he republicado este artículo»
+  <p>Primer párrafo.</p>
+  <p>Segundo párrafo.</p>
 ```
+
+`republish_reason` es HTML y lo pinta `_layouts/post.html` antes del contenido, con la firma de Aunitz enlazada a `/about/`; si falta, no se pinta nada. Va fuera del cuerpo porque la licencia CC BY-ND no permite modificar el artículo. Liquid no se procesa en el frontmatter: los enlaces internos se escriben como `/slug/`, no con `post_url`.
 
 Cuando un post es republicado, `_includes/head.html` apunta el `<link rel="canonical">` y el `<meta name="author">` al artículo y autor originales (no a Aunitz). La skill `republish-theconversation-aunitz` rellena todos estos campos automáticamente.
 
@@ -545,4 +550,3 @@ El titular es Aunitz Giménez Mendiburu como persona física (no Adimedia).
 
 ## TODO
 1. Retirar Google Analytics 4 y Microsoft Clarity y dejar GoatCounter como única analítica (tras unas semanas de convivencia para comparar datos). Al hacerlo, actualizar el apartado 8 del aviso legal.
-2. Añadir a los posts republicados de The Conversation un bloque con una explicación breve y personalizada para cada post de los motivos por los que lo he republicado en el blog.

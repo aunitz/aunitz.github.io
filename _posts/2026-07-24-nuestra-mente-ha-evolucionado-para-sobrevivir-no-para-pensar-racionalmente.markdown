@@ -14,6 +14,9 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/miguel-angel-castro-nogueira-1497784"
 author_affiliation: "UNIR - Universidad Internacional de La Rioja"
 source_org:         "The Conversation"
+republish_reason: |
+  <p>Me interesan los sesgos cognitivos por mi trabajo en UX, y en este blog he escrito sobre <a href="/uso-sesgos-cognitivos-marketing/">su uso en marketing</a> y sobre <a href="/dark-patterns-en-comercio-online/">los <em>dark patterns</em> que los explotan</a>. Este artículo responde a una pregunta anterior a todo eso: por qué los tenemos.</p>
+  <p>Me quedo con su idea de que razonamos, sobre todo, para convivir y convencer. Quien diseña para personas haría bien en partir de ahí, y no de un usuario ideal que lo lee todo y decide con calma.</p>
 ---
 
 <div class="theconversation-article-body">

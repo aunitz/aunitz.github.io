@@ -14,6 +14,9 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/veronica-bolon-canedo-1094789"
 author_affiliation: "Universidade da Coruña"
 source_org:         "The Conversation"
+republish_reason: |
+  <p>En este blog he explicado <a href="/como-funciona-la-inteligencia-artificial-generativa/">cómo funciona la IA generativa</a> y <a href="/es-la-inteligencia-artificial-generativa-una-caja-negra/">por qué se dice que es una caja negra</a>. Este artículo añade el contexto que les falta a esos dos posts: de dónde viene la disciplina y cuántas veces ha prometido más de lo que podía cumplir.</p>
+  <p>Es de diciembre de 2022 y algún ejemplo ha envejecido. Aun así, sigo compartiendo su conclusión: la IA es una herramienta que necesita personas que la supervisen y que decidan con criterio a partir de sus resultados.</p>
 ---
 
 <div class="theconversation-article-body">

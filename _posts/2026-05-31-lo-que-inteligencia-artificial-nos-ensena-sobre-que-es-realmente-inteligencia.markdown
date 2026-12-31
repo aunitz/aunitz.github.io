@@ -14,6 +14,9 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/eva-aladro-vico-1231421"
 author_affiliation: "Universidad Complutense de Madrid"
 source_org:         "The Conversation"
+republish_reason: |
+  <p>Cuando escribo sobre IA suelo fijarme en <a href="/como-funciona-la-inteligencia-artificial-generativa/">cómo funciona</a> o en cómo cambia nuestro trabajo. Este artículo le da la vuelta a la pregunta: qué nos dice la IA sobre nuestra propia inteligencia.</p>
+  <p>La autora sostiene que la IA trabaja con lo ya sabido y no puede pensar lo nuevo. Es una tesis discutible, y más hoy que en 2023, cuando se publicó. Lo que me llevo es su aviso final: parte de lo que consideramos inteligente es pura repetición.</p>
 ---
 
 <div class="theconversation-article-body">

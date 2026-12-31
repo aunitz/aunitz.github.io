@@ -59,6 +59,24 @@ layout: default
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 
+                {% comment %}
+                  Nota «Por qué he republicado este artículo», solo en posts
+                  republicados que traigan republish_reason en el frontmatter.
+
+                  Va aquí y no en el cuerpo del post porque la licencia CC
+                  BY-ND no permite modificar el artículo: la nota tiene que
+                  quedar fuera de él. Y va firmada porque la cabecera atribuye
+                  la página al autor original; sin firma, la primera persona
+                  se leería como suya.
+                {% endcomment %}
+                {% if page.republished and page.republish_reason %}
+                <aside class="republish-note" aria-labelledby="republish-note-heading">
+                    <h2 class="republish-note-heading" id="republish-note-heading">Por qué he republicado este artículo</h2>
+                    {{ page.republish_reason }}
+                    <p class="republish-note-author"><a href="{{ site.baseurl }}/about/">Aunitz Giménez</a></p>
+                </aside>
+                {% endif %}
+
 				{{ content }}
 
                 {% comment %}

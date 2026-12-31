@@ -1117,6 +1117,42 @@ article,
 	}
 }
 
+// Nota «Por qué he republicado este artículo» (_layouts/post.html)
+//
+// Sin fondo de color a propósito: @brand-primary está justo por encima de
+// 4,5:1 sobre blanco y sobre cualquier gris dejaría de cumplirlo.
+.republish-note {
+	margin: 0 0 40px;
+	padding: 4px 0 4px 24px;
+	border-left: 4px solid @brand-primary;
+
+	p {
+		font-size: 18px;
+		margin: 0 0 14px;
+	}
+
+	.republish-note-heading {
+		font-size: 16px;
+		font-weight: 800;
+		line-height: 1.4;
+		color: @brand-primary;
+		margin: 0 0 12px;
+	}
+
+	.republish-note-author {
+		.sans-serif;
+		font-size: 16px;
+		font-weight: 700;
+		margin: 0;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.republish-note {
+		padding-left: 16px;
+	}
+}
+
 // Presentación de la portada (index.html)
 //
 // Va debajo de la cabecera y antes del listado, no DENTRO de .intro-header, y

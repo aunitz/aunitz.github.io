@@ -14,6 +14,9 @@ license:            "https://creativecommons.org/licenses/by-nd/4.0/"
 author_url:         "https://theconversation.com/profiles/patricia-alvarez-sanchez-1113240"
 author_affiliation: "Universidad de Málaga"
 source_org:         "The Conversation"
+republish_reason: |
+  <p>Este artículo se sale de los temas habituales del blog, pero no tanto como parece. Buena parte de mi trabajo en UX consiste en elegir palabras: la etiqueta de un campo, el texto de un botón, un mensaje de error.</p>
+  <p>Me quedo con la idea de Austin de que las palabras hacen cosas, además de nombrarlas. En una interfaz se ve a diario: según cómo esté escrito un botón, la persona avanza, duda o abandona.</p>
 ---
 
 <div class="theconversation-article-body">
