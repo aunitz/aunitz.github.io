@@ -50,7 +50,7 @@ extensión Easy LESS de VS Code). Es Claude Code quien recompila el fichero
 cuando hace falta, con el `lessc` local del proyecto:
 
 ```
-npm install   # una vez, instala less, terser y sharp en node_modules
+npm install   # una vez, instala todas las devDependencies en node_modules
 npm run build:css
 ```
 
@@ -64,13 +64,31 @@ compilan por separado: se importan desde `clean-blog.less` y acaban dentro de
 `css/clean-blog.min.css`. Tocar cualquiera de ellos exige recompilar el fichero
 principal con el comando de arriba.
 
+## Compilar Sass (Bootstrap)
+
+Solo hace falta si se toca algo de `bootstrap-sass/`:
+
+```
+npm run build:bootstrap
+```
+
+El script hace dos pasos: `sass` compila `bootstrap-sass/bootstrap.scss` a
+`css/bootstrap.min.css` (comprimido, sin source map) y `postcss` con
+`autoprefixer` añade los prefijos sobre ese mismo fichero. Los navegadores
+objetivo están en la clave `browserslist` de `package.json`.
+
+**`sass` está fijado en la 1.78.0 a propósito; no subirlo sin comparar el CSS.**
+Desde la 1.79 los colores calculados salen con decimales
+(`rgb(51.4340909091,…)` en vez de `#337ab7`), lo que añade unos 3 KB. Con la
+1.78.0 el resultado es idéntico al que generaba Live Sass Compiler.
+
 ## Hojas de estilo que se sirven
 
 Solo dos, ambas bloqueantes en el `<head>`:
 
 | Fichero | Origen | Contiene |
 |---|---|---|
-| `css/bootstrap.min.css` | `bootstrap-sass/bootstrap.scss` (Live Sass Compiler) | Bootstrap 3.4.1 recortado por módulos |
+| `css/bootstrap.min.css` | `bootstrap-sass/bootstrap.scss` (`npm run build:bootstrap`) | Bootstrap 3.4.1 recortado por módulos |
 | `css/clean-blog.min.css` | `less/clean-blog.less` (`npm run build:css`) | Plantilla Clean Blog + `@font-face` + iconos del footer |
 
 De Bootstrap solo se compilan los módulos que el blog usa de verdad; el resto
@@ -522,5 +540,4 @@ El titular es Aunitz Giménez Mendiburu como persona física (no Adimedia).
 
 ## TODO
 1. Retirar Google Analytics 4 y Microsoft Clarity y dejar GoatCounter como única analítica (tras unas semanas de convivencia para comparar datos). Al hacerlo, actualizar el apartado 8 del aviso legal.
-2. Independizar el compilado de SASS y LESS de extensiones de Chrome.
-3. Añadir a los posts republicados de The Conversation un bloque con una explicación breve y personalizada para cada post de los motivos por los que lo he republicado en el blog.
+2. Añadir a los posts republicados de The Conversation un bloque con una explicación breve y personalizada para cada post de los motivos por los que lo he republicado en el blog.

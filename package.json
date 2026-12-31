@@ -1,13 +1,22 @@
 {
   "name": "aunitz.github.io",
   "private": true,
-  "description": "Compilación local de less/clean-blog.less a css/clean-blog.min.css y de js/clean-blog.js a js/clean-blog.min.js. Ver la sección «Compilar LESS» del README.",
+  "description": "Compilación local de less/clean-blog.less a css/clean-blog.min.css, de bootstrap-sass/bootstrap.scss a css/bootstrap.min.css y de js/clean-blog.js a js/clean-blog.min.js. Ver las secciones «Compilar LESS» y «Compilar Sass» del README.",
   "scripts": {
     "build:css": "lessc less/clean-blog.less css/clean-blog.min.css --compress",
+    "build:bootstrap": "sass bootstrap-sass/bootstrap.scss css/bootstrap.min.css --style=compressed --no-source-map --no-charset --no-error-css --silence-deprecation=slash-div,mixed-decls && postcss css/bootstrap.min.css --use autoprefixer --no-map --replace",
     "build:js": "terser js/clean-blog.js -o js/clean-blog.min.js --compress --mangle --comments false"
   },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions"
+  ],
   "devDependencies": {
+    "autoprefixer": "10.7.1",
     "less": "4.9.0",
+    "postcss": "8.5.35",
+    "postcss-cli": "11.0.1",
+    "sass": "1.78.0",
     "sharp": "0.35.5",
     "terser": "5.51.3"
   }
