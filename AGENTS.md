@@ -68,12 +68,23 @@ Con «Full», el tramo Cloudflare→GitHub va cifrado pero sin validar el certif
 - **Alcance medido** entre el 3 de noviembre de 2026 y el 2 de enero de 2027, en DIGI, MásMóvil, Movistar, Orange y Vodafone: entre 14 y 19 bloqueos por IP y operadora, de 70 a 90 horas en total (un 5-6 % del tiempo). En el mismo periodo, las dos IPs de GitHub Pages que aparecen en esos datos (`185.199.108.153` y `185.199.111.153`) solo tuvieron un bloqueo, en Orange y de menos de media hora.
 - **Decisión tomada: se deja como está** y se acepta perder parte de las visitas desde España durante los partidos.
 - **Nunca desactivar el proxy (nube gris) como remedio rápido durante un partido**, ni a mano ni con los scripts que lo automatizan. GitHub no tiene un certificado válido para `www.aunitz.net` (sirve el de `*.github.io`), así que la web daría error HTTPS en todo el mundo, y el HSTS impide saltarse el aviso a quien ya la haya visitado.
-- **Alternativas descartadas por ahora:** quitar el proxy de forma permanente evitaría casi todos los bloqueos, pero se perderían el Worker, la caché y las reglas de Cloudflare, y habría errores HTTPS hasta que GitHub emitiera el certificado. La otra alternativa es pagar Cloudflare Pro (punto siguiente).
+- **Alternativas investigadas y no aplicadas:** pagar Cloudflare Pro o quitar el proxy de forma permanente. Si algún día se quiere resolver, la preferida es quitar el proxy: es gratis y más previsible.
 - **Cloudflare Pro, investigado en enero de 2027: no se recomienda pagarlo solo por esto.**
   - **Lo que se podría ganar:** el rango del blog, `188.114`, es de los peores, con una mediana de 79 horas bloqueadas por IP en el periodo medido. En `104.21` y `172.67` son unas 4 horas, y en `104.18`, `104.20`, `104.26` y `172.66`, entre 2 y 4. Aun así, todas las IPs de Cloudflare que figuran en esos datos han tenido algún bloqueo.
   - **Por qué no está garantizado:** las IPs de Pro también son compartidas, y no se pueden elegir ni conocer antes de pagar. La documentación de Cloudflare solo ofrece IPs estáticas o propias a clientes Enterprise. En su foro se menciona una web Pro con IPs `188.114` (visto en resultados de búsqueda, sin poder abrir el hilo).
   - **Coste:** 25 $ al mes, con un mínimo de un mes y sin reembolso.
   - **Si algún día se prueba:** pagar un solo mes, nunca el año, y mirar las IPs nuevas en cuanto se active. Si siguen siendo `188.114`, cancelar la renovación; si cambian, buscar su historial en hayahora.futbol. No se sabe si al volver al plan gratuito se conservarían.
+- **Quitar el proxy de forma permanente, investigado en enero de 2027: viable, pero no aplicado. No ejecutarlo sin petición explícita.** El blog se serviría directamente desde GitHub Pages y Cloudflare quedaría solo para el DNS y el correo.
+  - **Punto de partida:** habría que pasar a «DNS only» cinco registros, los cuatro A del apex y el CNAME `www` → `aunitz.github.io`, que ya apuntan a GitHub. No hay registros CAA ni AAAA que impidan emitir el certificado. El correo (Email Routing) y DNSSEC no dependen del proxy, y GitHub ya redirige el apex a `www`.
+  - **Se ganaría:** casi ningún bloqueo, certificado emitido y renovado por GitHub, y un mantenimiento más simple, sin purga de caché, sin cupo del Worker y sin el script de JavaScript Detections que baja la nota de Lighthouse.
+  - **Se perdería:** la caché de un año de los estáticos en el navegador (GitHub envía 10 minutos), las cabeceras del Worker (solo algunas pueden ir en el HTML) y las estadísticas y la protección de Cloudflare. No se espera una pérdida apreciable de velocidad, aunque solo se midió desde una VPN en Francia. GitHub recomienda no pasar de 100 GB al mes, lejos del tráfico actual.
+  - **Riesgo principal:** errores HTTPS hasta que GitHub emita el certificado. Su documentación habla de hasta una hora, y de hasta 24 para la propagación del DNS. Con el HSTS activo, quien ya haya visitado el blog no puede saltarse el aviso; Cloudflare desaconseja quitar el proxy en esas condiciones.
+  - **Pasos, en este orden:**
+    1. Unas semanas antes, poner a 0 el max-age del HSTS en Cloudflare. Solo se borra en los navegadores que vuelvan a entrar; el resto puede conservarlo hasta 6 meses.
+    2. De madrugada y sin partidos, pasar los cinco registros a «DNS only».
+    3. Si el certificado no arranca, quitar y volver a añadir el dominio en GitHub Pages, comprobando que el fichero `CNAME` del repo sigue igual. Cuando esté emitido, activar «Enforce HTTPS».
+    4. Si falla, volver a activar el proxy en los cinco registros (TTL de 5 minutos). Por eso no hay que borrar nada de Cloudflare (Worker, reglas, modo «Full») hasta pasadas unas semanas.
+    5. Cuando sea definitivo, retirar el workflow de purga y actualizar esta sección, que da por hecho el proxy.
 
 ---
 
