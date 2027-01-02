@@ -152,7 +152,9 @@ jobs:
               text = show(sha, path)
               if text is None:
                   return None
-              fm = parse_frontmatter(text)
+              return url_from(path, parse_frontmatter(text))
+
+          def url_from(path, fm):
               permalink = fm.get("permalink")
               if not permalink:
                   base = os.path.basename(path)
@@ -190,8 +192,101 @@ jobs:
               total_pages = -(-total // per_page)  # ceil
               return [f"{SITE}/page{n}/" for n in range(2, total_pages + 1)]
 
+          def split_list(value):
+              """Lista YAML en línea: [a, b, c]."""
+              items = value.strip().strip("[]").split(",")
+              return frozenset(i.strip().strip("\"'") for i in items if i.strip())
+
+          def load_posts(sha):
+              """Lo que otras páginas muestran o usan de cada post, por ruta."""
+              tree = subprocess.run(
+                  ["git", "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", sha, "_posts/"],
+                  capture_output=True, text=True, check=True,
+              ).stdout
+              posts = {}
+              for path in tree.splitlines():
+                  m = re.match(r'^_posts/\d{4}-\d{2}-\d{2}-(.+)\.(markdown|md|html)$', path, flags=re.IGNORECASE)
+                  if not m:
+                      continue
+                  fm = parse_frontmatter(show(sha, path) or "")
+                  posts[path] = {
+                      "slug": m.group(1),
+                      "url": url_from(path, fm),
+                      "title": fm.get("title"),
+                      "subtitle": fm.get("subtitle"),
+                      "date": fm.get("date") or os.path.basename(path)[:10],
+                      "tags": split_list(fm.get("tags", "")),
+                      "visible": fm.get("hide_from_home") != "true",
+                  }
+              return posts
+
+          def load_curated(sha):
+              """_data/related.yml: slug -> slugs relacionados elegidos a mano."""
+              curated, key = {}, None
+              for line in (show(sha, "_data/related.yml") or "").splitlines():
+                  m = re.match(r'^([^\s#:][^:]*):', line)
+                  if m:
+                      key = m.group(1).strip()
+                      curated[key] = set()
+                      continue
+                  m = re.match(r'^\s*-\s+([^\s#]+)', line)
+                  if m and key:
+                      curated[key].add(m.group(1))
+              return curated
+
+          def dependent_urls(paths):
+              """URLs de los posts que muestran algo de los posts cambiados.
+
+              Son dos bloques de _layouts/post.html: los enlaces Anterior/Siguiente
+              y «También te puede interesar» (_includes/related-posts.html). Se
+              mira en PREV_SHA y en CURRENT_SHA, porque un alta, una baja o un
+              cambio de fecha afecta a los vecinos de antes y a los de ahora.
+
+              La selección automática de relacionados no se reproduce aquí: se
+              purgan todos los posts que comparten alguna etiqueta puntuable con
+              el cambiado. Sobra alguno, pero no falta ninguno y no hay que
+              mantener el algoritmo en dos sitios. SI CAMBIA EL CRITERIO de ese
+              include y deja de basarse en las etiquetas, revisar esta función.
+              """
+              before, after = load_posts(prev_sha), load_posts(curr_sha)
+
+              # Si solo cambia el cuerpo, ninguna otra página se entera.
+              touched = {p for p in paths if before.get(p) != after.get(p)}
+              if not touched:
+                  return set()
+
+              config = show(curr_sha, "_config.yml") or ""
+              m = re.search(r'^related_excluded_tags:\s*(\[.*\])', config, flags=re.MULTILINE)
+              excluded = split_list(m.group(1)) if m else frozenset()
+              # related.yml es el mismo en los dos SHA: si cambia, se purga todo.
+              curated = load_curated(curr_sha)
+
+              versions = [posts[p] for p in touched for posts in (before, after) if p in posts]
+              slugs = {v["slug"] for v in versions}
+              tags = {t for v in versions for t in v["tags"]} - excluded
+
+              found = set()
+              for posts in (before, after):
+                  timeline = sorted(
+                      (p for p in posts if posts[p]["visible"]),
+                      key=lambda p: (posts[p]["date"], p),
+                  )
+                  for i, p in enumerate(timeline):
+                      if p in touched:
+                          found.update(posts[n]["url"] for n in timeline[max(i - 1, 0):i + 2])
+
+                  existing = {v["slug"] for v in posts.values()}
+                  for p in timeline:
+                      # La lista curada manda; las etiquetas solo cuentan si
+                      # no la hay o si ninguno de sus slugs existe.
+                      chosen = curated.get(posts[p]["slug"], set()) & existing
+                      shared = chosen & slugs if chosen else posts[p]["tags"] & tags
+                      if shared:
+                          found.add(posts[p]["url"])
+              return found
+
           urls = set()
-          posts_changed = False
+          changed_posts = set()
           for sha, path in changed_files():
               if path.startswith("img/"):
                   urls.add(f"{SITE}/{quote(path)}")
@@ -199,13 +294,14 @@ jobs:
               if not is_content(path):
                   continue
               if path.startswith("_posts/"):
-                  posts_changed = True
+                  changed_posts.add(path)
               u = url_for(sha, path)
               if u:
                   urls.add(u)
 
-          if posts_changed:
+          if changed_posts:
               urls.update(pagination_urls())
+              urls.update(dependent_urls(changed_posts))
 
           print(json.dumps(sorted(urls)))
           PY
@@ -240,6 +336,7 @@ jobs:
           static = [
               f"{site}/",
               f"{site}/tags/",
+              f"{site}/archivo/",
               f"{site}/dashboard/",
               f"{site}/feed.xml",
               f"{site}/sitemap.xml",
