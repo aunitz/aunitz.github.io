@@ -93,9 +93,12 @@ jobs:
 
           # Para cada post y cada página suelta añadida/modificada/borrada/renombrada,
           # se calcula su URL en PREV_SHA y en CURRENT_SHA, de modo que se purgue la
-          # URL antigua, la nueva, o ambas.
+          # URL antigua, la nueva, o ambas. Con las imágenes de img/ se hace lo mismo:
+          # se piden sin ?v=, así que al sustituir una conservando el nombre
+          # Cloudflare seguiría sirviendo la antigua hasta 31 días.
           python3 - "$PREV_SHA" "$CURRENT_SHA" > urls.json <<'PY'
           import json, os, re, subprocess, sys
+          from urllib.parse import quote
 
           prev_sha, curr_sha = sys.argv[1], sys.argv[2]
           SITE = "https://www.aunitz.net"
@@ -107,8 +110,10 @@ jobs:
               return "/" not in path and path.endswith(".html")
 
           def changed_files():
+              # quotepath=false: sin él, git entrecomilla y escapa los nombres
+              # con tildes o eñes y la URL calculada no existiría.
               out = subprocess.run(
-                  ["git", "diff", "--name-status", "-M", prev_sha, curr_sha],
+                  ["git", "-c", "core.quotepath=false", "diff", "--name-status", "-M", prev_sha, curr_sha],
                   capture_output=True, text=True, check=True,
               ).stdout
               for line in out.splitlines():
@@ -188,6 +193,9 @@ jobs:
           urls = set()
           posts_changed = False
           for sha, path in changed_files():
+              if path.startswith("img/"):
+                  urls.add(f"{SITE}/{quote(path)}")
+                  continue
               if not is_content(path):
                   continue
               if path.startswith("_posts/"):
