@@ -56,6 +56,11 @@ Con «Full», el tramo Cloudflare→GitHub va cifrado pero sin validar el certif
 - **Browser Cache TTL: «Respect Existing Headers».** Las páginas, el feed y el sitemap salen con el `max-age=600` (10 minutos) que envía GitHub Pages. **No volver a fijar aquí una duración larga:** estuvo en «1 year» durante años y Cloudflare la aplicaba también al HTML. El workflow purga la caché de Cloudflare, pero nada puede purgar la de los navegadores, así que un visitante recurrente podía seguir viendo una portada sin los posts nuevos.
 - **Cache Rule «Navegador 1 año para estáticos».** Fija un Browser TTL de 1 año para `/css/`, `/js/`, `/fonts/` e `/img/` en `www`. Sin ella, los estáticos bajarían también a 10 minutos. Consecuencia: `css/` y `js/` se enlazan con `?v=`, pero las fuentes y las imágenes se piden por URL desnuda, así que **al sustituir una fuente o una imagen hay que cambiarle el nombre**; si lo conserva, quien ya la tenga guardada puede seguir viendo la antigua hasta un año. El workflow purga de Cloudflare las fuentes y las imágenes de `img/` que cambian en cada despliegue, pero eso solo cubre a los visitantes nuevos: no sustituye al cambio de nombre.
 
+**Worker `security-headers`.** Todas las peticiones a `www` pasan por él (ruta `*.aunitz.net/*`). Su código vive solo en Cloudflare, no en este repositorio, y añade al HTML las cabeceras `Content-Security-Policy` (solo `upgrade-insecure-requests`), `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-XSS-Protection` y `Access-Control-Allow-Origin`. El HSTS que llega al visitante es el de la zona (6 meses), no el de 30 días que figura en el código del Worker.
+
+- **La ruta debe seguir en «Fail open (proceed)»** (enero de 2027; antes estaba en «Fail closed»). El plan gratuito admite 100.000 peticiones al día: con «Fail closed», un pico de tráfico o de bots que agotara el cupo dejaría la web dando errores hasta el día siguiente; con «Fail open» sigue funcionando, solo que sin esas cabeceras. En diciembre de 2026 la media era de unas 2.750 peticiones diarias, con un máximo de 4.320.
+- Si un día faltan estas cabeceras, mirar primero el cupo diario del Worker.
+
 ---
 
 ## Auditorías de Lighthouse: techos conocidos
