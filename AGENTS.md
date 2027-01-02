@@ -63,6 +63,13 @@ Con «Full», el tramo Cloudflare→GitHub va cifrado pero sin validar el certif
 - **La ruta debe seguir en «Fail open (proceed)»** (enero de 2027; antes estaba en «Fail closed»). El plan gratuito admite 100.000 peticiones al día: con «Fail closed», un pico de tráfico o de bots que agotara el cupo dejaría la web dando errores hasta el día siguiente; con «Fail open» sigue funcionando, solo que sin esas cabeceras. En diciembre de 2026 la media era de unas 2.750 peticiones diarias, con un máximo de 4.320.
 - Si un día faltan estas cabeceras, mirar primero el cupo diario del Worker.
 
+**Bloqueos de LaLiga en España (enero de 2027).** Si el blog no carga desde España pero sí con una VPN en otro país, lo más probable es que no haya ninguna avería: durante los partidos, las operadoras españolas bloquean IPs de Cloudflare que comparten webs legítimas y webs pirata. Las del blog, `188.114.96.6` y `188.114.97.6`, están entre ellas. Para comprobarlo, buscar las IPs en https://hayahora.futbol (datos en bruto en `/estado/data.json`).
+
+- **Alcance medido** entre el 3 de noviembre de 2026 y el 2 de enero de 2027, en DIGI, MásMóvil, Movistar, Orange y Vodafone: entre 14 y 19 bloqueos por IP y operadora, de 70 a 90 horas en total (un 5-6 % del tiempo). En el mismo periodo, las dos IPs de GitHub Pages que aparecen en esos datos (`185.199.108.153` y `185.199.111.153`) solo tuvieron un bloqueo, en Orange y de menos de media hora.
+- **Decisión tomada: se deja como está** y se acepta perder parte de las visitas desde España durante los partidos.
+- **Nunca desactivar el proxy (nube gris) como remedio rápido durante un partido**, ni a mano ni con los scripts que lo automatizan. GitHub no tiene un certificado válido para `www.aunitz.net` (sirve el de `*.github.io`), así que la web daría error HTTPS en todo el mundo, y el HSTS impide saltarse el aviso a quien ya la haya visitado.
+- **Alternativas descartadas por ahora:** quitar el proxy de forma permanente evitaría casi todos los bloqueos, pero se perderían el Worker, la caché y las reglas de Cloudflare, y habría errores HTTPS hasta que GitHub emitiera el certificado. Cloudflare Pro podría asignar otras IPs, pero sin garantía de que no las bloqueen.
+
 ---
 
 ## Auditorías de Lighthouse: techos conocidos
