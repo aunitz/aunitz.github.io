@@ -68,7 +68,12 @@ Con «Full», el tramo Cloudflare→GitHub va cifrado pero sin validar el certif
 - **Alcance medido** entre el 3 de noviembre de 2026 y el 2 de enero de 2027, en DIGI, MásMóvil, Movistar, Orange y Vodafone: entre 14 y 19 bloqueos por IP y operadora, de 70 a 90 horas en total (un 5-6 % del tiempo). En el mismo periodo, las dos IPs de GitHub Pages que aparecen en esos datos (`185.199.108.153` y `185.199.111.153`) solo tuvieron un bloqueo, en Orange y de menos de media hora.
 - **Decisión tomada: se deja como está** y se acepta perder parte de las visitas desde España durante los partidos.
 - **Nunca desactivar el proxy (nube gris) como remedio rápido durante un partido**, ni a mano ni con los scripts que lo automatizan. GitHub no tiene un certificado válido para `www.aunitz.net` (sirve el de `*.github.io`), así que la web daría error HTTPS en todo el mundo, y el HSTS impide saltarse el aviso a quien ya la haya visitado.
-- **Alternativas descartadas por ahora:** quitar el proxy de forma permanente evitaría casi todos los bloqueos, pero se perderían el Worker, la caché y las reglas de Cloudflare, y habría errores HTTPS hasta que GitHub emitiera el certificado. Cloudflare Pro podría asignar otras IPs, pero sin garantía de que no las bloqueen.
+- **Alternativas descartadas por ahora:** quitar el proxy de forma permanente evitaría casi todos los bloqueos, pero se perderían el Worker, la caché y las reglas de Cloudflare, y habría errores HTTPS hasta que GitHub emitiera el certificado. La otra alternativa es pagar Cloudflare Pro (punto siguiente).
+- **Cloudflare Pro, investigado en enero de 2027: no se recomienda pagarlo solo por esto.**
+  - **Lo que se podría ganar:** el rango del blog, `188.114`, es de los peores, con una mediana de 79 horas bloqueadas por IP en el periodo medido. En `104.21` y `172.67` son unas 4 horas, y en `104.18`, `104.20`, `104.26` y `172.66`, entre 2 y 4. Aun así, todas las IPs de Cloudflare que figuran en esos datos han tenido algún bloqueo.
+  - **Por qué no está garantizado:** las IPs de Pro también son compartidas, y no se pueden elegir ni conocer antes de pagar. La documentación de Cloudflare solo ofrece IPs estáticas o propias a clientes Enterprise. En su foro se menciona una web Pro con IPs `188.114` (visto en resultados de búsqueda, sin poder abrir el hilo).
+  - **Coste:** 25 $ al mes, con un mínimo de un mes y sin reembolso.
+  - **Si algún día se prueba:** pagar un solo mes, nunca el año, y mirar las IPs nuevas en cuanto se active. Si siguen siendo `188.114`, cancelar la renovación; si cambian, buscar su historial en hayahora.futbol. No se sabe si al volver al plan gratuito se conservarían.
 
 ---
 
