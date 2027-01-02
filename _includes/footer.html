@@ -73,6 +73,11 @@
                     </li>
                     {% endif %}
                 </ul>
+                {%- comment -%}
+                El año final sale de site.time, la fecha de compilación: no hay que
+                cambiarlo a mano. Si en enero sigue saliendo el anterior, falta
+                recompilar el sitio y purgar la caché de Cloudflare.
+                {%- endcomment %}
                 <p class="copyright">Copyright &copy; 2017&ndash;{{ site.time | date: '%Y' }} {{ site.copyright_name }} &middot; Todos los derechos reservados &middot; <a href="{{ '/aviso-legal/' | prepend: site.baseurl }}">Aviso legal</a></p>
             </div>
         </div>
