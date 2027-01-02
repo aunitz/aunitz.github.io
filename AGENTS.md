@@ -49,7 +49,12 @@ Con «Full», el tramo Cloudflare→GitHub va cifrado pero sin validar el certif
 
 **Verificación de dominio:** `aunitz.net` está verificado a nivel de cuenta de GitHub mediante el registro TXT `_github-pages-challenge-aunitz` (agosto de 2026). Al ser TXT no se ve afectado por el proxy, así que es la única comprobación del lado de GitHub que sí funciona en esta arquitectura. Impide que otra cuenta pueda reclamar el dominio en sus propias GitHub Pages. **No borrar ese registro TXT.**
 
-**Otros ajustes activos:** DNSSEC, HSTS (max-age 6 meses), Always Use HTTPS, Automatic HTTPS Rewrites, una Page Rule que redirige el apex a `www` con 301 y otra de «Cache Everything» sobre `www`.
+**Otros ajustes activos:** DNSSEC, HSTS (max-age 6 meses), Always Use HTTPS, Automatic HTTPS Rewrites, una Page Rule que redirige el apex a `www` con 301 y otra de «Cache Everything» sobre `www` (Edge Cache TTL de 31 días).
+
+**Caché del navegador (enero de 2027).** Son dos ajustes que funcionan en pareja; no cambiar uno sin el otro:
+
+- **Browser Cache TTL: «Respect Existing Headers».** Las páginas, el feed y el sitemap salen con el `max-age=600` (10 minutos) que envía GitHub Pages. **No volver a fijar aquí una duración larga:** estuvo en «1 year» durante años y Cloudflare la aplicaba también al HTML. El workflow purga la caché de Cloudflare, pero nada puede purgar la de los navegadores, así que un visitante recurrente podía seguir viendo una portada sin los posts nuevos.
+- **Cache Rule «Navegador 1 año para estáticos».** Fija un Browser TTL de 1 año para `/css/`, `/js/`, `/fonts/` e `/img/` en `www`. Sin ella, los estáticos bajarían también a 10 minutos. Consecuencia: `css/` y `js/` se enlazan con `?v=`, pero las fuentes y las imágenes se piden por URL desnuda, así que **al sustituir una fuente o una imagen hay que cambiarle el nombre**; si lo conserva, quien ya la tenga guardada puede seguir viendo la antigua hasta un año. Además, el workflow no purga los cambios en `img/`, de modo que Cloudflare también puede servir la versión anterior hasta 31 días.
 
 ---
 
